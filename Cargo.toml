@@ -1,0 +1,85 @@
+[package]
+name = "payload-dumper-rs"
+version = "0.1.0"
+authors = ["xishang0128"]
+edition = "2024"
+repository = "https://github.com/xishang0128/payload-dumper-rs"
+description = "A versatile tool for extracting and manipulating payload files, supporting various formats and compression methods."
+license-file = "LICENSE"
+readme = "README.md"
+keywords = ["payload", "dumper", "extraction", "android"]
+
+[[bin]]
+name = "payload-dumper"
+path = "src/main.rs"
+
+[dependencies]
+# CLI framework
+clap = { version = "4.5", features = ["derive", "color"] }
+
+# Async runtime
+tokio = { version = "1.48.0", features = ["rt", "rt-multi-thread", "macros"]  }
+mio = { version = "1.1.0", features = ["os-poll", "net"] }
+
+# HTTP client
+reqwest = { version = "0.11", features = ["stream"] }
+
+# Progress bars
+indicatif = { version = "0.17" }
+
+# Interactive prompts
+dialoguer = { version = "0.11", features = ["fuzzy-select"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Additional utilities
+hex = "0.4"
+async-trait = "0.1"
+
+# Protobuf support
+prost = "0.12"
+prost-types = "0.12"
+
+# Compression
+xz2 = "0.1"
+brotli = "3.5"
+zstd = "0.13"
+bzip2 = "0.4"
+
+# Crypto
+sha2 = "0.10"
+
+# File I/O and utilities
+zip = "0.6"
+bytes = "1.11"
+futures = "0.3"
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+
+# System utilities
+num_cpus = "1.17"
+memmap2 = "0.9"
+
+[build-dependencies]
+prost-build = "0.12"
+
+[dev-dependencies]
+tempfile = "3.23"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+
+[profile.bench]
+opt-level = 3
+lto = true
+codegen-units = 1
